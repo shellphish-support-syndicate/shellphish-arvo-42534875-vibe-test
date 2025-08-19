@@ -33,9 +33,10 @@
 #endif
 #endif
 
+#include <stdio.h>
 #include "regparse.h"
 #include "st.h"
-
+#include <time.h>
 #define INIT_TAG_NAMES_ALLOC_NUM   5
 
 #define WARN_BUFSIZE    256
@@ -868,6 +869,11 @@ extern int
 onig_foreach_name(regex_t* reg,
   int (*func)(const UChar*, const UChar*,int,int*,regex_t*,void*), void* arg)
 {
+      FILE *f = fopen("/out/fuzz_reach_time_onig_foreach_name.txt", "w");
+    if (f) {
+        fprintf(f, "Sink reached at %ld\n", (long)time(NULL));
+        fclose(f);
+    }
   INamesArg narg;
   NameTable* t = (NameTable* )reg->name_table;
 
@@ -914,6 +920,11 @@ onig_renumber_name_table(regex_t* reg, GroupNumMap* map)
 extern int
 onig_number_of_names(regex_t* reg)
 {
+  FILE *f = fopen("/out/fuzz_reach_time_onig_number_of_names.txt", "w");
+    if (f) {
+        fprintf(f, "Sink reached at %ld\n", (long)time(NULL));
+        fclose(f);
+    }
   NameTable* t = (NameTable* )reg->name_table;
 
   if (IS_NOT_NULL(t))
@@ -1389,6 +1400,11 @@ i_free_callout_name_entry(st_callout_name_key* key, CalloutNameEntry* e,
 static int
 callout_name_table_clear(CalloutNameTable* t)
 {
+    FILE *f = fopen("/out/fuzz_reach_time_callout_name_table_clear.txt", "w");
+    if (f) {
+        fprintf(f, "Sink reached at %ld\n", (long)time(NULL));
+        fclose(f);
+    }
   if (IS_NOT_NULL(t)) {
     onig_st_foreach(t, i_free_callout_name_entry, 0);
   }
@@ -4814,6 +4830,11 @@ fetch_name_with_level(OnigCodePoint start_code, UChar** src, UChar* end,
                       UChar** rname_end, ParseEnv* env,
                       int* rback_num, int* rlevel, enum REF_NUM* num_type)
 {
+  FILE *f = fopen("/out/fuzz_reach_time_fetch_name_with_level.txt", "w");
+  if (f) {
+      fprintf(f, "Sink reached at %ld\n", (long)time(NULL));
+      fclose(f);
+  }
   int r, sign, exist_level;
   int digit_count;
   OnigCodePoint end_code;
